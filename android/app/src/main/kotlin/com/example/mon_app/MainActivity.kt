@@ -1,4 +1,4 @@
-package com.example.mon_app
+package com.example.mode__quizz
 
 import io.flutter.embedding.android.FlutterActivity
 

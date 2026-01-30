@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mon_app/views/counter.dart';
+import 'views/counter.dart';
 
 void main() {
   runApp(const MyApp());

@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:mon_app/models/question.dart';
+import '../../models/question.dart';
 
-class ApiClient {
+class QuizApiService {
   static const String _apiUrl = "https://quizapi.io/api/v1/questions";
   static const String _apiKey = "6goUECh882XsZuVm915VrKlgL6ZLEGwoDfDYbm2k";
 

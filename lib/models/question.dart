@@ -1,4 +1,4 @@
-import 'package:mon_app/models/anwser.dart';
+import 'anwser.dart';
 
 class Question {
   final int id;
