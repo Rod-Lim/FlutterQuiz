@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:mon_app/model/question.dart';
+import 'package:mon_app/models/question.dart';
 
 class ApiClient {
   static const String _apiUrl = "https://quizapi.io/api/v1/questions";
