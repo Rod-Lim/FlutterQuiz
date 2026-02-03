@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'views/counter.dart';
+import 'views/home.dart';
 
 void main() {
   runApp(const MyApp());
@@ -11,7 +11,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: const Counter(),
+      home: const Home(),
     );
   }
 }
