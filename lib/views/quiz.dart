@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import '../models/anwser.dart';
 import '../models/question.dart';
 
 class Quiz extends StatelessWidget {
@@ -14,12 +14,49 @@ class Quiz extends StatelessWidget {
         body: Center(child: Text("Aucune question chargée")),
       );
     }
-    final firstQuestion = questions.first;
+    
     return Scaffold(
       appBar: AppBar(title: const Text("Quiz")),
       body: Center(
-        child: Text(firstQuestion.question),
-      ),
+        child: ListView(
+          children: [
+            Padding(
+              padding: EdgeInsetsGeometry.symmetric(horizontal: 20),
+              child: Column(
+                children: [
+                  for (Question question in questions) 
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(question.question),
+                        for (Answer answer in question.answers) _quizAnswer(answer),
+                        Container(height: 25)
+                      ]
+                    )  
+                ]
+              )
+            ),
+          ],
+        )
+        
+        
+      ) 
     );
+  }
+
+  Widget _quizAnswer(Answer answer) {
+    return ElevatedButton(
+      onPressed: () => checkAnswer(answer),
+      child: Text(answer.text),
+    );
+  }
+
+  // TODO : Changer ça
+  void checkAnswer(Answer answer) {
+      if (answer.isCorrect) {
+        print("Correct !");
+      } else {
+        print("T'es nul !");
+      }
   }
 }
