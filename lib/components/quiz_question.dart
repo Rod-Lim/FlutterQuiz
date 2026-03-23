@@ -19,6 +19,24 @@ class QuizQuestion extends StatefulWidget {
 
 class _QuizQuestionState extends State<QuizQuestion> {
   Answer? selectedAnswer;
+  late List<Answer> shuffledAnswers;
+
+  @override
+  void initState() {
+    super.initState();
+
+    shuffledAnswers = List.from(widget.question.answers)..shuffle();
+  }
+
+  @override
+  void didUpdateWidget(covariant QuizQuestion oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.question.id != widget.question.id) {
+      shuffledAnswers = List.from(widget.question.answers)..shuffle();
+      selectedAnswer = null;
+    }
+  }
 
   void selectAnswer(Answer answer) {
     setState(() {
@@ -48,7 +66,7 @@ class _QuizQuestionState extends State<QuizQuestion> {
 
         const SizedBox(height: 16),
 
-        ...question.answers.map((answer) {
+        ...shuffledAnswers.map((answer) {
           final isSelected = selectedAnswer == answer;
 
           return Padding(

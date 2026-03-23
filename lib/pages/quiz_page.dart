@@ -4,18 +4,35 @@ import 'package:go_router/go_router.dart';
 import 'package:mode_quizz/components/quiz_question.dart';
 import 'package:mode_quizz/models/quiz_state.dart';
 import 'package:mode_quizz/providers/quiz_provider.dart';
-
-class QuizPage extends ConsumerWidget {
+class QuizPage extends ConsumerStatefulWidget {
   const QuizPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<QuizPage> createState() => _QuizPageState();
+}
+
+class _QuizPageState extends ConsumerState<QuizPage> {
+  @override
+  void initState() {
+    super.initState();
+
+    Future.microtask(() {
+      ref.read(quizProvider.notifier).restart();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final quizAsync = ref.watch(quizProvider);
 
     return Scaffold(
       appBar: AppBar(title: const Text("Quiz")),
       body: quizAsync.when(
         data: (quiz) {
+          if (quiz.questions.isEmpty) {
+            return const Center(child: Text("Aucune question"));
+          }
+
           if (quiz.isFinished) {
             return _buildResult(context, quiz);
           }
