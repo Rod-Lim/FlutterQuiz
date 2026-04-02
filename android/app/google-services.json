@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "91747616425",
+    "project_id": "mode-quiz",
+    "storage_bucket": "mode-quiz.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:91747616425:android:fa86219fab48b8427ccbb8",
+        "android_client_info": {
+          "package_name": "com.example.mode__quizz"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDG9tsDCMnedZIs2zQQYdURucG0W-rgRGs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

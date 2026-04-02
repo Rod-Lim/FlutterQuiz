@@ -18,10 +18,18 @@ class _HomePageState extends State<HomePage> {
           mainAxisAlignment: .center,
           children: [
             Text('Appuyer pour commencer le quizz'),
+            SizedBox(height: 15),
             Button(
               text: "Commencer",
               onTap: () {
                 context.push("/quiz");
+              }
+            ),
+            SizedBox(height: 15),
+            Button(
+              text: "Voir scores",
+              onTap: () {
+                context.push("/scores");
               }
             )
           ],

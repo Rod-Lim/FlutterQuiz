@@ -5,7 +5,7 @@ class QuizApiService {
   static final QuizApiService instance = QuizApiService();
 
   final String _baseUrl = "https://quizapi.io/api/v1/questions";
-  final String _apiKey = "qa_sk_171ced74e9fa3d186ef5252463a751657066590c"; // TODO .env
+  final String _apiKey = "qa_sk_0a1dab3ac924957fe8ccfbc58b379f2fce96429e"; // TODO .env
 
   Future<List<dynamic>> fetchQuestions() async {
     final uri = Uri.parse(
@@ -18,9 +18,6 @@ class QuizApiService {
         "Authorization": "Bearer $_apiKey",
       },
     );
-
-    print("STATUS: ${response.statusCode}");
-    print("BODY: ${response.body}");
 
     if (response.statusCode == 200) {
       final decoded = jsonDecode(response.body);

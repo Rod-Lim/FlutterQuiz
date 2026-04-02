@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mode_quizz/components/button.dart';
 import 'package:mode_quizz/components/quiz_question.dart';
 import 'package:mode_quizz/models/quiz_state.dart';
+import 'package:mode_quizz/models/score.dart';
 import 'package:mode_quizz/providers/quiz_provider.dart';
+import 'package:mode_quizz/providers/score_provider.dart';
+
 class QuizPage extends ConsumerStatefulWidget {
   const QuizPage({super.key});
 
@@ -54,19 +58,62 @@ class _QuizPageState extends ConsumerState<QuizPage> {
   }
 
   Widget _buildResult(BuildContext context, QuizState quiz) {
+    final TextEditingController controller = TextEditingController();
+    final scoreNotifier = ref.read(scoreProvider.notifier);
+
     return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text("Score: ${quiz.score} / ${quiz.questions.length}"),
-          const SizedBox(height: 20),
-          ElevatedButton(
-            onPressed: () {
-              context.pop();
-            },
-            child: const Text("Retour"),
-          ),
-        ],
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              "Score: ${quiz.score} / ${quiz.questions.length}",
+              style: const TextStyle(fontSize: 20),
+            ),
+
+            const SizedBox(height: 20),
+
+            TextField(
+              controller: controller,
+              decoration: const InputDecoration(
+                labelText: "Username",
+                border: OutlineInputBorder(),
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            Button(
+              onTap: () async {
+                final username = controller.text.trim();
+
+                if (username.isEmpty) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Enter a username")),
+                  );
+                  return;
+                }
+
+                await scoreNotifier.saveScore(
+                  Score(
+                    userName: username,
+                    score: quiz.score,
+                  ),
+                );
+
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Score sauvegardé !")),
+                  );
+
+                  context.pop();
+                }
+              },
+              text: "Sauvegarder",
+            ),
+          ],
+        ),
       ),
     );
   }
