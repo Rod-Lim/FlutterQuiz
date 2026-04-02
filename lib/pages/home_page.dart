@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mode_quizz/components/button.dart';
+import 'package:mode_quizz/providers/score_provider.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends ConsumerStatefulWidget  {
   const HomePage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
+  ConsumerState<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomePageState extends ConsumerState<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -29,6 +31,8 @@ class _HomePageState extends State<HomePage> {
             Button(
               text: "Voir scores",
               onTap: () {
+                // ignore: unused_result
+                ref.refresh(scoreProvider);
                 context.push("/scores");
               }
             )
